@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enchanted Uganda Safaris — Pearl of Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1B2E1A;
+    --earth: #5C3D1E;
+    --gold: #C9973A;
+    --sand: #F0E6D3;
+    --mist: #EBE5DC;
+    --leaf: #3D5C2A;
+    --ivory: #FAF7F2;
+    --text: #1B1A18;
+    --text-muted: #6B6458;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 56px;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(27,46,26,0.96);
+    backdrop-filter: blur(12px);
+    padding: 14px 56px;
+    box-shadow: 0 2px 40px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .nav-logo span { color: var(--gold); font-style: italic; }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.82); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--forest) !important;
+    padding: 10px 22px; border-radius: 3px;
+    font-weight: 500 !important; font-size: 13px !important;
+    letter-spacing: 0.8px; text-transform: uppercase;
+  }
+  .nav-cta:hover { background: #daa840 !important; }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh; min-height: 700px;
+    background: linear-gradient(165deg, #0d1c0c 0%, #1B2E1A 35%, #2a4a20 70%, #1e3a1a 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 0 40px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 60%, rgba(201,151,58,0.08) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(0deg, #fff 0px, #fff 1px, transparent 1px, transparent 60px),
+                      repeating-linear-gradient(90deg, #fff 0px, #fff 1px, transparent 1px, transparent 60px);
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 14px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; width: 40px; height: 1px; background: var(--gold); opacity: 0.6;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300; color: white;
+    line-height: 1.0; letter-spacing: -1px;
+    margin-bottom: 10px;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); font-weight: 300; }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 300; font-style: italic;
+    color: rgba(255,255,255,0.55); margin-bottom: 40px;
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+  .hero-desc {
+    font-size: 15px; color: rgba(255,255,255,0.6);
+    max-width: 520px; line-height: 1.8; margin-bottom: 44px;
+    animation: fadeUp 0.8s ease 0.7s both;
+  }
+  .hero-btns {
+    display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s ease 0.8s both;
+  }
+  .btn-gold {
+    background: var(--gold); color: var(--forest);
+    border: none; padding: 16px 36px; border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; cursor: pointer; text-decoration: none;
+    display: inline-block; transition: all 0.25s;
+  }
+  .btn-gold:hover { background: #daa840; transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 16px 36px; border-radius: 3px;
+    font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: all 0.25s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-trust {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 40px; align-items: center;
+    animation: fadeUp 0.8s ease 1s both;
+  }
+  .trust-item { text-align: center; }
+  .trust-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 600; color: var(--gold); line-height: 1;
+  }
+  .trust-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-top: 4px; }
+  .trust-sep { width: 1px; height: 36px; background: rgba(255,255,255,0.15); }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 56px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 54px); font-weight: 400;
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--leaf); }
+  .section-body {
+    font-size: 15px; color: var(--text-muted); line-height: 1.85;
+    max-width: 580px;
+  }
+
+  /* ── WHY US ── */
+  .why { background: var(--forest); color: white; }
+  .why .section-title { color: white; }
+  .why .section-title em { color: var(--gold); }
+  .why .section-body { color: rgba(255,255,255,0.6); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; margin-top: 64px;
+  }
+  .why-item {
+    padding: 40px; border-top: 1px solid rgba(255,255,255,0.08);
+    border-right: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.3s;
+  }
+  .why-item:hover { background: rgba(255,255,255,0.03); }
+  .why-item:nth-child(2n) { border-right: none; }
+  .why-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300; color: rgba(201,151,58,0.2);
+    line-height: 1; margin-bottom: 16px;
+  }
+  .why-title {
+    font-size: 16px; font-weight: 500; color: white; margin-bottom: 10px;
+  }
+  .why-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.75; }
+
+  /* ── TOURS ── */
+  .tours-section { background: var(--ivory); }
+  .tours-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 56px; flex-wrap: wrap; gap: 20px;
+  }
+  .tours-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: #ddd5c8;
+  }
+  .tour-card {
+    background: var(--ivory);
+    padding: 36px 32px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .tour-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .tour-card:hover { background: white; }
+  .tour-card:hover::after { transform: scaleX(1); }
+  .tour-duration {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .tour-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; margin-bottom: 12px; line-height: 1.25;
+  }
+  .tour-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+  .tour-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    background: var(--mist); color: var(--text-muted);
+    padding: 4px 10px; border-radius: 2px;
+  }
+  .tour-featured {
+    grid-column: span 2;
+    background: var(--forest); color: white;
+    padding: 52px 44px;
+  }
+  .tour-featured:hover { background: #223b21; }
+  .tour-featured .tour-duration { color: var(--gold); }
+  .tour-featured .tour-name { font-size: 34px; color: white; }
+  .tour-featured .tour-desc { color: rgba(255,255,255,0.6); font-size: 15px; }
+  .tour-featured .tag { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); }
+
+  /* ── EXPERIENCES ── */
+  .experiences { background: var(--sand); }
+  .exp-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    margin-top: 56px;
+  }
+  .exp-card {
+    background: white; border-radius: 4px; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .exp-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(27,46,26,0.12); }
+  .exp-icon {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    font-size: 52px;
+  }
+  .exp-bg-1 { background: linear-gradient(135deg, #1B2E1A, #2d4d24); }
+  .exp-bg-2 { background: linear-gradient(135deg, #5C3D1E, #8a5c2d); }
+  .exp-bg-3 { background: linear-gradient(135deg, #3D5C2A, #5a8a3d); }
+  .exp-bg-4 { background: linear-gradient(135deg, #2a4060, #3d6080); }
+  .exp-body { padding: 24px 20px; }
+  .exp-name { font-size: 15px; font-weight: 500; margin-bottom: 8px; }
+  .exp-desc { font-size: 12px; color: var(--text-muted); line-height: 1.65; }
+
+  /* ── DESTINATIONS ── */
+  .destinations { background: var(--ivory); }
+  .dest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: #ddd5c8; margin-top: 56px;
+  }
+  .dest-card {
+    background: var(--ivory); padding: 32px 28px;
+    border-left: 3px solid transparent;
+    transition: all 0.3s;
+  }
+  .dest-card:hover { background: white; border-left-color: var(--gold); }
+  .dest-country {
+    font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .dest-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400; margin-bottom: 10px;
+  }
+  .dest-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+  /* ── REVIEWS ── */
+  .reviews { background: var(--forest); color: white; }
+  .reviews .section-title { color: white; }
+  .reviews .section-title em { color: var(--gold); }
+  .reviews-meta {
+    display: flex; align-items: center; gap: 24px; margin-bottom: 56px;
+  }
+  .review-score {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px; font-weight: 300; color: var(--gold); line-height: 1;
+  }
+  .review-stars { color: var(--gold); font-size: 18px; letter-spacing: 3px; }
+  .review-count { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(255,255,255,0.05); }
+  .review-card {
+    background: rgba(255,255,255,0.03); padding: 32px 28px;
+    transition: background 0.3s;
+  }
+  .review-card:hover { background: rgba(255,255,255,0.06); }
+  .review-stars-sm { color: var(--gold); font-size: 13px; margin-bottom: 16px; }
+  .review-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; font-style: italic; font-weight: 300;
+    color: rgba(255,255,255,0.85); line-height: 1.75; margin-bottom: 20px;
+  }
+  .review-author { font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.5px; }
+  .review-platform { font-size: 11px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--gold); text-align: center; padding: 88px 56px;
+  }
+  .cta-section .section-label { color: var(--forest); }
+  .cta-section .section-title { color: var(--forest); }
+  .cta-section .section-body { color: rgba(27,46,26,0.7); margin: 0 auto 44px; }
+  .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-dark {
+    background: var(--forest); color: white;
+    padding: 16px 36px; border-radius: 3px;
+    font-size: 13px; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; cursor: pointer; text-decoration: none;
+    display: inline-block; border: none; transition: all 0.25s;
+  }
+  .btn-dark:hover { background: #0d1c0c; transform: translateY(-2px); }
+  .btn-outline-dark {
+    background: transparent; color: var(--forest);
+    border: 2px solid var(--forest); padding: 16px 36px; border-radius: 3px;
+    font-size: 13px; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; cursor: pointer; text-decoration: none;
+    display: inline-block; transition: all 0.25s;
+  }
+  .btn-outline-dark:hover { background: rgba(27,46,26,0.08); }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--ivory); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 56px; }
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 400; margin-bottom: 24px;
+  }
+  .contact-item { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+  .contact-icon {
+    width: 40px; height: 40px; background: var(--mist); border-radius: 3px;
+    display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+  }
+  .contact-label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+  .contact-value { font-size: 14px; font-weight: 500; line-height: 1.5; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  input, select, textarea {
+    width: 100%; padding: 14px 16px;
+    background: white; border: 1px solid #ddd5c8;
+    border-radius: 3px; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--text); outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+  textarea { height: 120px; resize: vertical; }
+  .submit-btn {
+    background: var(--forest); color: white;
+    border: none; padding: 16px; border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; cursor: pointer; transition: all 0.25s;
+  }
+  .submit-btn:hover { background: #0d1c0c; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0d1c0c; color: rgba(255,255,255,0.6);
+    padding: 56px; display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+  }
+  .footer-brand .nav-logo { font-size: 26px; display: block; margin-bottom: 14px; }
+  .footer-desc { font-size: 13px; line-height: 1.8; max-width: 280px; margin-bottom: 24px; }
+  .footer-socials { display: flex; gap: 12px; }
+  .social-btn {
+    width: 36px; height: 36px; background: rgba(255,255,255,0.06);
+    border-radius: 3px; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; text-decoration: none; transition: background 0.2s;
+  }
+  .social-btn:hover { background: var(--gold); }
+  .footer-col h4 {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.9); margin-bottom: 18px;
+  }
+  .footer-col a {
+    display: block; font-size: 13px; color: rgba(255,255,255,0.45);
+    text-decoration: none; margin-bottom: 10px; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    background: #080f08; padding: 18px 56px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: rgba(255,255,255,0.3);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links { gap: 16px; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    section { padding: 64px 24px; }
+    .why-grid, .tours-grid, .reviews-grid, .dest-grid { grid-template-columns: 1fr; }
+    .tour-featured { grid-column: span 1; }
+    .exp-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    footer { grid-template-columns: 1fr 1fr; }
+    .hero-trust { gap: 24px; }
+    .trust-sep { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo"><span>Enchanted</span> Uganda Safaris</div>
+  <div class="nav-links">
+    <a href="#tours">Tours</a>
+    <a href="#experiences">Experiences</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-cta">Plan Your Safari</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">Pearl of Africa · Est. Fort Portal, Uganda</div>
+  <h1>The <em>Wilderness</em><br>Is Calling</h1>
+  <p class="hero-sub">Gorillas. Mountains. Wild Africa.</p>
+  <p class="hero-desc">Uganda's most personal safari company. Locally owned, expertly guided — from Bwindi's mountain gorillas to the roaring Murchison Falls and the peaks of the Rwenzoris.</p>
+  <div class="hero-btns">
+    <a href="#tours" class="btn-gold">Explore Our Tours</a>
+    <a href="#contact" class="btn-ghost">Plan a Custom Safari</a>
+  </div>
+  <div class="hero-trust">
+    <div class="trust-item">
+      <div class="trust-num">#1</div>
+      <div class="trust-label">in Fort Portal</div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-num">108</div>
+      <div class="trust-label">TripAdvisor reviews</div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-num">4.8★</div>
+      <div class="trust-label">Average rating</div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-num">15+</div>
+      <div class="trust-label">Safari packages</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="about">
+  <div class="reveal">
+    <div class="section-label">Why choose us</div>
+    <div class="section-title">Small enough to care.<br><em>Expert enough to deliver.</em></div>
+    <p class="section-body">We are a local Ugandan operator — no middlemen, no inflated prices. Our guides are born storytellers who know every trail, every animal, and every sunrise worth waking up for.</p>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-item">
+      <div class="why-num">01</div>
+      <div class="why-title">Locally owned &amp; operated</div>
+      <div class="why-desc">Based in Fort Portal — 2 to 4 hours from Uganda's greatest parks. No overseas middlemen means better prices and genuine connections.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">02</div>
+      <div class="why-title">Expert local guides</div>
+      <div class="why-desc">Our guides are passionate, trained naturalists who go above and beyond. Guests rave about them by name in every review.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">03</div>
+      <div class="why-title">Flexible group sizes</div>
+      <div class="why-desc">Big group tours (7–21 people) every 1st and 15th of the month. Private customised groups of 4–7 anytime. Budget to luxury.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">04</div>
+      <div class="why-title">Sustainable tourism</div>
+      <div class="why-desc">We practice low-impact tourism supporting Uganda's national parks, local communities, and wildlife conservation.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOURS -->
+<section class="tours-section" id="tours">
+  <div class="tours-header reveal">
+    <div>
+      <div class="section-label">Safari packages</div>
+      <div class="section-title">Every journey<br><em>hand-crafted</em></div>
+    </div>
+    <a href="#contact" class="btn-gold">Request custom tour</a>
+  </div>
+  <div class="tours-grid reveal">
+    <div class="tour-card tour-featured">
+      <div class="tour-duration">15 Days · Flagship Tour</div>
+      <div class="tour-name">Discover Uganda — The Complete Safari</div>
+      <div class="tour-desc">The ultimate Ugandan adventure: Murchison Falls, Kibale Forest, Bwindi gorillas, Ishasha tree-climbing lions, Kazinga Channel, Queen Elizabeth, Lake Mburo, and the Nile. Everything the Pearl of Africa has to offer in one extraordinary journey.</div>
+      <div class="tour-tags">
+        <span class="tag">Gorillas</span><span class="tag">Chimps</span><span class="tag">Big 5</span>
+        <span class="tag">Boat Cruise</span><span class="tag">Source of the Nile</span>
+      </div>
+    </div>
+    <div class="tour-card">
+      <div class="tour-duration">3 Days</div>
+      <div class="tour-name">Murchison Falls National Park</div>
+      <div class="tour-desc">Africa's most powerful waterfall, game drives with elephants and lions, and a stunning Nile boat cruise.</div>
+      <div class="tour-tags"><span class="tag">Game Drive</span><span class="tag">Boat Cruise</span></div>
+    </div>
+    <div class="tour-card">
+      <div class="tour-duration">5 Days</div>
+      <div class="tour-name">Gorillas &amp; Chimps Safari</div>
+      <div class="tour-desc">Track mountain gorillas in Bwindi then chimpanzees in Kibale — Uganda's two greatest primate encounters.</div>
+      <div class="tour-tags"><span class="tag">Gorilla Trek</span><span class="tag">Chimps</span><span class="tag">Bwindi</span></div>
+    </div>
+    <div class="tour-card">
+      <div class="tour-duration">5 Days</div>
+      <div class="tour-name">Rwenzori Mountain Hike</div>
+      <div class="tour-desc">Trek the legendary Mountains of the Moon. Stunning glaciers, afro-alpine flora, and breathtaking high-altitude views.</div>
+      <div class="tour-tags"><span class="tag">Hiking</span><span class="tag">Rwenzoris</span></div>
+    </div>
+    <div class="tour-card">
+      <div class="tour-duration">7 Days</div>
+      <div class="tour-name">Kidepo &amp; Murchison Falls</div>
+      <div class="tour-desc">Uganda's wildest and most remote national park combined with the drama of Murchison Falls. Rare and raw Africa.</div>
+      <div class="tour-tags"><span class="tag">Kidepo</span><span class="tag">Remote</span><span class="tag">Wildlife</span></div>
+    </div>
+    <div class="tour-card">
+      <div class="tour-duration">3 Days</div>
+      <div class="tour-name">Queen Elizabeth Safari</div>
+      <div class="tour-desc">Tree-climbing lions, massive herds of buffalo, hippo-filled Kazinga Channel, and breathtaking Rift Valley views.</div>
+      <div class="tour-tags"><span class="tag">Lions</span><span class="tag">Big Game</span><span class="tag">Boat</span></div>
+    </div>
+    <div class="tour-card">
+      <div class="tour-duration">10 Days</div>
+      <div class="tour-name">Rwenzori &amp; Margherita Peak</div>
+      <div class="tour-desc">Summit Africa's third highest peak at 5,109m — one of the most rewarding mountaineering challenges on the continent.</div>
+      <div class="tour-tags"><span class="tag">Summit</span><span class="tag">5,109m</span><span class="tag">Technical</span></div>
+    </div>
+    <div class="tour-card">
+      <div class="tour-duration">Day Trips</div>
+      <div class="tour-name">Fort Portal Day Experiences</div>
+      <div class="tour-desc">Crater lakes, Rwenzori foothills, Semliki hot springs, Kibale chimps, and Amabere Caves — all within hours of Fort Portal.</div>
+      <div class="tour-tags"><span class="tag">Crater Lakes</span><span class="tag">Hot Springs</span><span class="tag">Caves</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="experiences" id="experiences">
+  <div class="reveal">
+    <div class="section-label">What awaits you</div>
+    <div class="section-title">Moments that<br><em>stay forever</em></div>
+  </div>
+  <div class="exp-grid reveal">
+    <div class="exp-card">
+      <div class="exp-icon exp-bg-1">🦍</div>
+      <div class="exp-body">
+        <div class="exp-name">Gorilla Trekking</div>
+        <div class="exp-desc">Come face to face with mountain gorillas in Bwindi Impenetrable Forest — one of the world's most profound wildlife encounters.</div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon exp-bg-2">🌊</div>
+      <div class="exp-body">
+        <div class="exp-name">Murchison Falls</div>
+        <div class="exp-desc">Watch the entire Nile River squeeze through a 7-metre gorge with explosive force. Game drives, boat cruises, and big game included.</div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon exp-bg-3">🐒</div>
+      <div class="exp-body">
+        <div class="exp-name">Chimp Tracking</div>
+        <div class="exp-desc">Track our closest relatives through Kibale Forest — the world's best destination for chimpanzee encounters.</div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon exp-bg-4">🏔️</div>
+      <div class="exp-body">
+        <div class="exp-name">Rwenzori Hiking</div>
+        <div class="exp-desc">The legendary Mountains of the Moon. Trek through surreal afro-alpine landscapes to glaciated summits above 5,000m.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div class="reveal">
+    <div class="section-label">Where we go</div>
+    <div class="section-title">Uganda &amp; <em>beyond</em></div>
+    <p class="section-body">From Uganda's national parks to Rwanda's volcanoes and Tanzania's Serengeti — we cover all of East Africa's greatest wilderness.</p>
+  </div>
+  <div class="dest-grid reveal">
+    <div class="dest-card">
+      <div class="dest-country">Uganda</div>
+      <div class="dest-name">Bwindi Impenetrable Forest</div>
+      <div class="dest-desc">Home to half the world's remaining mountain gorillas. A UNESCO World Heritage Site unlike anywhere on earth.</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-country">Uganda</div>
+      <div class="dest-name">Kibale National Park</div>
+      <div class="dest-desc">The world capital of chimpanzee tracking. Over 1,500 chimps and 13 primate species in a stunning rainforest.</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-country">Uganda</div>
+      <div class="dest-name">Queen Elizabeth National Park</div>
+      <div class="dest-desc">Tree-climbing lions, the Kazinga Channel — highest hippo concentration on earth — and sweeping Rift Valley views.</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-country">Uganda</div>
+      <div class="dest-name">Murchison Falls</div>
+      <div class="dest-desc">Africa's most powerful waterfall. Massive game drives, Nile boat cruises, and the raw power of nature at its finest.</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-country">Uganda</div>
+      <div class="dest-name">Rwenzori Mountains</div>
+      <div class="dest-desc">The fabled Mountains of the Moon. Glaciers, giant lobelias, and Margherita Peak — Africa's third highest summit.</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-country">Uganda · Rwanda · Tanzania</div>
+      <div class="dest-name">East Africa &amp; Multi-Country</div>
+      <div class="dest-desc">Extend your adventure to Rwanda's Volcanoes National Park or Tanzania's Serengeti and Ngorongoro Crater.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reveal">
+    <div class="section-label">Guest voices</div>
+    <div class="section-title">Rated <em>extraordinary</em><br>by travellers worldwide</div>
+  </div>
+  <div class="reviews-meta reveal">
+    <div class="review-score">4.8</div>
+    <div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-count">Based on 108 TripAdvisor reviews · Ranked #1 in Fort Portal</div>
+    </div>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="review-stars-sm">★★★★★</div>
+      <div class="review-quote">"Incredible trip to Uganda discovering the Pearl of Africa. Our guide Bosco went above and beyond the entire 15 days. Could not recommend this company more highly."</div>
+      <div class="review-author">TripAdvisor traveller</div>
+      <div class="review-platform">15 Days Discover Uganda</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars-sm">★★★★★</div>
+      <div class="review-quote">"Well organised, incredible experience. Bosco chose safe, tidy accommodations — every lounge gave delicious options. You can choose Enchanted without thinking twice."</div>
+      <div class="review-author">Verified TripAdvisor guest</div>
+      <div class="review-platform">Gorilla Safari Tour</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars-sm">★★★★★</div>
+      <div class="review-quote">"Brilliant weekend. Included water and land safari with all accommodation and food covered. Incredible staff, super friendly and helpful. Would 100% do again."</div>
+      <div class="review-author">Bethany, TripAdvisor</div>
+      <div class="review-platform">Queen Elizabeth Weekend</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="reveal">
+    <div class="section-label">Ready to go?</div>
+    <div class="section-title">Your safari starts<br>with one message</div>
+    <p class="section-body">Tell us your dates, your budget, and your dream — we'll build the perfect Uganda adventure around you. Group tours depart every 1st and 15th. Private trips anytime.</p>
+    <div class="cta-btns">
+      <a href="#contact" class="btn-dark">Plan My Safari</a>
+      <a href="https://wa.me/256781965467" class="btn-outline-dark">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="reveal">
+    <div class="section-label">Get in touch</div>
+    <div class="section-title">Let's plan your<br><em>perfect journey</em></div>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-info">
+      <h3>We're here to help you<br>every step of the way.</h3>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Office</div>
+          <div class="contact-value">Plot 5 Lugard Road<br>Fort Portal, Uganda · P.O. Box 49</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone / WhatsApp</div>
+          <div class="contact-value"><a href="tel:+256781965467" style="color:inherit;">+256 781 965 467</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <div class="contact-label">Website</div>
+          <div class="contact-value">enchantedugandasafaris.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📅</div>
+        <div>
+          <div class="contact-label">Group departures</div>
+          <div class="contact-value">Every 1st &amp; 15th of the month<br>June, July, August &amp; December</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-row">
+          <input type="text" placeholder="Your name">
+          <input type="email" placeholder="Email address">
+        </div>
+        <div class="form-row">
+          <select>
+            <option value="">Interested in...</option>
+            <option>Day Trips Fort Portal</option>
+            <option>3–5 Day Safari</option>
+            <option>Gorilla Trekking</option>
+            <option>15 Days Discover Uganda</option>
+            <option>Custom / Tailor-made</option>
+            <option>Rwanda / Tanzania</option>
+          </select>
+          <input type="text" placeholder="Travel dates">
+        </div>
+        <textarea placeholder="Tell us about your dream safari — group size, budget, interests..."></textarea>
+        <button type="submit" class="submit-btn">Send Enquiry →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="nav-logo"><span>Enchanted</span> Uganda Safaris</div>
+    <p class="footer-desc">Uganda's most personal safari company. Locally owned and operated from the heart of Fort Portal — the gateway to Uganda's greatest wilderness.</p>
+    <div class="footer-socials">
+      <a class="social-btn" href="#">📘</a>
+      <a class="social-btn" href="#">📸</a>
+      <a class="social-btn" href="#">🐦</a>
+      <a class="social-btn" href="#">💬</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Tours</h4>
+    <a href="#">Day Trips Fort Portal</a>
+    <a href="#">3 Days Murchison Falls</a>
+    <a href="#">5 Days Gorillas &amp; Chimps</a>
+    <a href="#">7 Days Western Uganda</a>
+    <a href="#">15 Days Discover Uganda</a>
+    <a href="#">All Packages</a>
+  </div>
+  <div class="footer-col">
+    <h4>Destinations</h4>
+    <a href="#">Bwindi Forest</a>
+    <a href="#">Kibale National Park</a>
+    <a href="#">Queen Elizabeth</a>
+    <a href="#">Murchison Falls</a>
+    <a href="#">Rwenzori Mountains</a>
+    <a href="#">Rwanda &amp; Tanzania</a>
+  </div>
+  <div class="footer-col">
+    <h4>Company</h4>
+    <a href="#">Who We Are</a>
+    <a href="#">Our Guides</a>
+    <a href="#">Reviews</a>
+    <a href="#">Terms &amp; Conditions</a>
+    <a href="#">Contact Us</a>
+    <a href="#">Pay Online</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Enchanted Uganda Safaris Ltd. All rights reserved.</span>
+  <span>Fort Portal, Uganda · +256 781 965 467</span>
+</div>
+
+<script>
+  // Sticky nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
